@@ -11,6 +11,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Index from "./pages/Index";
+import Reminders from "./pages/Reminders";
+import Schedule from "./pages/Schedule";
+import Profile from "./pages/Profile";
 
 const queryClient = new QueryClient();
 
@@ -27,15 +30,33 @@ const rootRoute = createRootRoute({
   ),
 })
 
-// Create index route
+// Create routes
 const indexRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
   path: '/',
   component: Index,
 })
 
+const remindersRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/reminders',
+  component: Reminders,
+})
+
+const scheduleRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/schedule',
+  component: Schedule,
+})
+
+const profileRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/profile',
+  component: Profile,
+})
+
 // Create route tree
-const routeTree = rootRoute.addChildren([indexRoute])
+const routeTree = rootRoute.addChildren([indexRoute, remindersRoute, scheduleRoute, profileRoute])
 
 // Create router with proper TypeScript configuration
 const router = createRouter({ 
@@ -54,4 +75,3 @@ declare module '@tanstack/react-router' {
 const App = () => <RouterProvider router={router} />
 
 export default App;
-
